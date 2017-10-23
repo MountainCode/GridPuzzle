@@ -1,0 +1,46 @@
+<Project
+  xmlns="http://schemas.microsoft.com/developer/msbuild/2003"
+  DefaultTargets="Build"
+  ToolsVersion="4.0">
+  <PropertyGroup>
+    <ProjectName>GridPuzzle</ProjectName>
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="lib\Nancy.dll" />
+    <Reference Include="lib\Nancy.Hosting.Self.dll" />
+    <Reference Include="lib\Nustache.Core.dll" />
+    <Reference Include="lib\Nancy.ViewEngines.Nustache.dll" />
+    <Reference Include="lib\dotless.Core.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Sources Include="App.cs" />
+    <Sources Include="Modules\HomeModule.cs" />
+    <Sources Include="Models\CodeBlock.cs" />
+    <Sources Include="IShapeFinder.cs" />
+    <Sources Include="Shape.cs" />
+    <Sources Include="Dimensions.cs" />
+    <Sources Include="IGrid.cs" />
+    <Sources Include="Grid.cs" />
+    <Sources Include="ShapeFinderCompiler.cs" />
+    <Sources Include="CompilerException.cs" />
+    <Sources Include="ShapeFinderTester.cs" />
+  </ItemGroup>
+  <Target Name="Build">
+    <MakeDir
+      Condition="!Exists('$(OutputPath)')"
+      Directories="$(OutputPath)"
+    />
+    <Copy
+      SourceFiles="@(Reference)"
+      DestinationFolder="$(OutputPath)" />
+    <Csc
+      References="@(Reference)"
+      Sources="@(Sources)"
+      OutputAssembly="$(OutputPath)$(ProjectName).exe"
+    />
+  </Target> 
+  <Target Name="Run" DependsOnTargets="Build">
+    <Exec Command="bin\$(ProjectName).exe" />
+  </Target>
+</Project>
